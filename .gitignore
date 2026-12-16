@@ -77,7 +77,7 @@ nosetests.xml
 coverage.xml
 *.cover
 *.py,cover
-!tests/artifacts
+tests/artifacts
 
 ### Logs & Temporary Files ###
 logs/
@@ -177,7 +177,3 @@ outputs/
 *.urdf
 *.xml
 *.part
-lerobot_env/
-eval_logs/
-scripts/
-output/
