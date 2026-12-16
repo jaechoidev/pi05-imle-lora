@@ -17,6 +17,11 @@ from .diffusion.configuration_diffusion import DiffusionConfig as DiffusionConfi
 from .groot.configuration_groot import GrootConfig as GrootConfig
 from .pi0.configuration_pi0 import PI0Config as PI0Config
 from .pi05.configuration_pi05 import PI05Config as PI05Config
+from .pi05_lora.configuration_pi05_lora import PI05LoRAConfig as PI05LoRAConfig
+from .pi05_lora_imle_ae.configuration_pi05_lora_imle_ae import PI05LoRAConfig as PI05LoRAImleAeConfig
+from .pi05_lora_imle_unet_01.configuration_pi05_lora_imle_unet import PI05LoRAImleUnet01Config as PI05LoRAImleUnet01Config
+from .pi05_lora_imle_unet_02.configuration_pi05_lora_imle_unet import PI05LoRAImleUnet02Config as PI05LoRAImleUnet02Config
+from .pi05_lora_imle_unet_03.configuration_pi05_lora_imle_unet import PI05LoRAImleUnet03Config as PI05LoRAImleUnet03Config
 from .smolvla.configuration_smolvla import SmolVLAConfig as SmolVLAConfig
 from .smolvla.processor_smolvla import SmolVLANewLineProcessor
 from .tdmpc.configuration_tdmpc import TDMPCConfig as TDMPCConfig
@@ -27,6 +32,11 @@ __all__ = [
     "DiffusionConfig",
     "PI0Config",
     "PI05Config",
+    "PI05LoRAConfig",
+    "PI05LoRAImleAeConfig",
+    "PI05LoRAImleUnet01Config",
+    "PI05LoRAImleUnet02Config",
+    "PI05LoRAImleUnet03Config",
     "SmolVLAConfig",
     "TDMPCConfig",
     "VQBeTConfig",

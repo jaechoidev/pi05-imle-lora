@@ -989,6 +989,30 @@ class PI05Policy(PreTrainedPolicy):
             if remap_count > 0:
                 print(f"Remapped {remap_count} state dict keys")
 
+            # Handle shared tensors: embed_tokens and lm_head share weights in original checkpoint
+            # But embed_tokens is not saved (shared tensor). Copy from lm_head if missing.
+            paligemma_embed = "model.paligemma_with_expert.paligemma.model.language_model.embed_tokens.weight"
+            paligemma_lmhead = "model.paligemma_with_expert.paligemma.lm_head.weight"
+
+            # Debug: Check what keys exist
+            print(f"DEBUG embed_tokens fix:")
+            print(f"  Looking for embed_tokens key: {paligemma_embed}")
+            print(f"  Looking for lm_head key: {paligemma_lmhead}")
+            print(f"  embed_tokens in state_dict: {paligemma_embed in remapped_state_dict}")
+            print(f"  lm_head in state_dict: {paligemma_lmhead in remapped_state_dict}")
+
+            # Also check for similar keys
+            embed_keys = [k for k in remapped_state_dict.keys() if 'embed_tokens' in k]
+            lmhead_keys = [k for k in remapped_state_dict.keys() if 'lm_head' in k]
+            print(f"  All embed_tokens keys found: {embed_keys[:3]}")
+            print(f"  All lm_head keys found: {lmhead_keys[:3]}")
+
+            if paligemma_embed not in remapped_state_dict and paligemma_lmhead in remapped_state_dict:
+                print(f"Copying paligemma lm_head.weight to embed_tokens.weight (shared tensor)")
+                remapped_state_dict[paligemma_embed] = remapped_state_dict[paligemma_lmhead]
+            else:
+                print(f"  Skipping copy - condition not met")
+
             # Load the remapped state dict into the model
             missing_keys, unexpected_keys = model.load_state_dict(remapped_state_dict, strict=strict)
 

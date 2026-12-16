@@ -3,7 +3,7 @@
   <br/>
   <br/>
 </p>
-<h2 align="center"> CMPT 983 Documentation : <a href=CMPT983-Readme.md>CMPT983-Readme.md </a> </h2>
+
 <div align="center">
 
 [![Tests](https://github.com/huggingface/lerobot/actions/workflows/nightly.yml/badge.svg?branch=main)](https://github.com/huggingface/lerobot/actions/workflows/nightly.yml?query=branch%3Amain)

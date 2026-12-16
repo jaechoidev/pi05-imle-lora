@@ -59,7 +59,9 @@ def get_policy_class(name: str) -> type[PreTrainedPolicy]:
 
     Args:
         name: The name of the policy. Supported names are "tdmpc", "diffusion", "act",
-              "vqbet", "pi0", "pi05", "sac", "reward_classifier", "smolvla".
+              "vqbet", "pi0", "pi05", "pi05_lora", "pi05_lora_imle_ae",
+              "pi05_lora_imle_unet_01", "pi05_lora_imle_unet_02",
+              "pi05_lora_imle_unet_03", "sac", "reward_classifier", "smolvla", "groot".
 
     Returns:
         The policy class corresponding to the given name.
@@ -91,6 +93,26 @@ def get_policy_class(name: str) -> type[PreTrainedPolicy]:
         from lerobot.policies.pi05.modeling_pi05 import PI05Policy
 
         return PI05Policy
+    elif name == "pi05_lora":
+        from lerobot.policies.pi05_lora.modeling_pi05_lora import PI05LoRAPolicy
+
+        return PI05LoRAPolicy
+    elif name == "pi05_lora_imle_ae":
+        from lerobot.policies.pi05_lora_imle_ae.modeling_pi05_lora_imle_ae import PI05LoRAPolicy as PI05LoRAImleAePolicy
+
+        return PI05LoRAImleAePolicy
+    elif name == "pi05_lora_imle_unet_01":
+        from lerobot.policies.pi05_lora_imle_unet_01.modeling_pi05_lora_imle_unet import PI05LoRAPolicy
+
+        return PI05LoRAPolicy
+    elif name == "pi05_lora_imle_unet_02":
+        from lerobot.policies.pi05_lora_imle_unet_02.modeling_pi05_lora_imle_unet import PI05LoRAPolicy
+
+        return PI05LoRAPolicy
+    elif name == "pi05_lora_imle_unet_03":
+        from lerobot.policies.pi05_lora_imle_unet_03.modeling_pi05_lora_imle_unet import PI05LoRAPolicy
+
+        return PI05LoRAPolicy
     elif name == "sac":
         from lerobot.policies.sac.modeling_sac import SACPolicy
 
@@ -120,7 +142,9 @@ def make_policy_config(policy_type: str, **kwargs) -> PreTrainedConfig:
 
     Args:
         policy_type: The type of the policy. Supported types include "tdmpc",
-                     "diffusion", "act", "vqbet", "pi0", "pi05", "sac", "smolvla",
+                     "diffusion", "act", "vqbet", "pi0", "pi05", "pi05_lora",
+                     "pi05_lora_imle_ae", "pi05_lora_imle_unet_01",
+                     "pi05_lora_imle_unet_02", "pi05_lora_imle_unet_03", "sac", "smolvla",
                      "reward_classifier".
         **kwargs: Keyword arguments to be passed to the configuration class constructor.
 
@@ -142,6 +166,21 @@ def make_policy_config(policy_type: str, **kwargs) -> PreTrainedConfig:
         return PI0Config(**kwargs)
     elif policy_type == "pi05":
         return PI05Config(**kwargs)
+    elif policy_type == "pi05_lora":
+        from lerobot.policies.pi05_lora.configuration_pi05_lora import PI05LoRAConfig
+        return PI05LoRAConfig(**kwargs)
+    elif policy_type == "pi05_lora_imle_ae":
+        from lerobot.policies.pi05_lora_imle_ae.configuration_pi05_lora_imle_ae import PI05LoRAConfig as PI05LoRAImleAeConfig
+        return PI05LoRAImleAeConfig(**kwargs)
+    elif policy_type == "pi05_lora_imle_unet_01":
+        from lerobot.policies.pi05_lora_imle_unet_01.configuration_pi05_lora_imle_unet import PI05LoRAImleUnet01Config
+        return PI05LoRAImleUnet01Config(**kwargs)
+    elif policy_type == "pi05_lora_imle_unet_02":
+        from lerobot.policies.pi05_lora_imle_unet_02.configuration_pi05_lora_imle_unet import PI05LoRAImleUnet02Config
+        return PI05LoRAImleUnet02Config(**kwargs)
+    elif policy_type == "pi05_lora_imle_unet_03":
+        from lerobot.policies.pi05_lora_imle_unet_03.configuration_pi05_lora_imle_unet import PI05LoRAImleUnet03Config
+        return PI05LoRAImleUnet03Config(**kwargs)
     elif policy_type == "sac":
         return SACConfig(**kwargs)
     elif policy_type == "smolvla":
@@ -291,6 +330,7 @@ def make_pre_post_processors(
         )
 
     elif isinstance(policy_cfg, PI05Config):
+        # PI05Config and all its subclasses (PI05LoRAConfig, PI05LoRAImleUnet*Config, etc.)
         from lerobot.policies.pi05.processor_pi05 import make_pi05_pre_post_processors
 
         processors = make_pi05_pre_post_processors(
